@@ -1,0 +1,20 @@
+# Python packages used by main.py and the violation extension.
+# Install with:  pip install -r requirements.txt
+#
+# On a Raspberry Pi use a virtual environment and install opencv-python-headless
+# instead of opencv-python (no desktop libraries needed):
+#   pip install ultralytics lap numpy requests
+#   pip install opencv-python-headless
+#
+# lap is not pulled in by ultralytics automatically on every machine, and YOLO
+# tracking needs it (first call to model.track()).
+ultralytics>=8.0
+lap>=0.5
+numpy>=1.24
+requests>=2.28
+opencv-python>=4.8
+
+# Automatic plate reading (optional, about 1 GB with torch).
+# Without it the pipeline still runs and the plate can be attached by hand.
+# easyocr>=1.7
+# pytesseract>=0.3      # lighter, needs: sudo apt install tesseract-ocr tesseract-ocr-ara
